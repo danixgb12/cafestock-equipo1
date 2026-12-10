@@ -1,6 +1,8 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import cafestock.modelo.Venta;
+import cafestock.modelo.ProductoMasVendido;
 import cafestock.persistencia.VentaRepositorioCsv;
 import cafestock.servicio.ReporteVentas;
 import java.math.BigDecimal;
@@ -11,27 +13,74 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Pruebas de HU-A4: reporte de ventas por fechas.
- * Cada método es un caso de prueba (CP) de la planificación.
+ * Cada método corresponde a un caso de prueba de la planificación.
  */
 class ReporteVentasTest {
 
     /**
-     * HU-A4-CP1: el total suma las ventas de las fechas inicial y final,
-     * incluyendo ambas. Con ventas de $3,00 (1/12), $5,00 (3/12) y $2,00 (10/12),
-     * el rango del 1/12 al 3/12 debe dar $8,00: la venta del 10/12 queda fuera.
+     * HU-A4-CP1: suma las ventas entre fechas inclusivas.
+     * La venta del 10/12 queda fuera del rango consultado.
      */
     @Test
     void sumaVentasEntreFechasInclusive() throws Exception {
-        // Arrange: se cargan las ventas desde el CSV de prueba, no escritas a mano.
-        // El archivo está en src/test/resources/datos/ventas_hu_a4_cp1.csv
-        Path csv = Path.of(getClass().getResource("/datos/ventas_hu_a4_cp1.csv").toURI());
+
+        // Arrange: cargar las ventas desde el CSV.
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_cp1.csv").toURI());
+
         List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
         ReporteVentas reporte = new ReporteVentas(ventas);
 
-        // Act: se pide el total del rango 1/12/2026 al 3/12/2026.
-        BigDecimal total = reporte.totalEntre(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 3));
+        // Act: calcular el total del 1 al 3 de diciembre.
+        BigDecimal total = reporte.totalEntre(
+                LocalDate.of(2026, 12, 1),
+                LocalDate.of(2026, 12, 3)
+        );
 
-        // Assert: el total obtenido debe ser exactamente $8,00.
+        // Assert: el resultado esperado es $8.00.
         assertEquals(new BigDecimal("8.00"), total);
+    }
+
+    /**
+     * HU-A4-CP2: obtener los cinco productos más vendidos.
+     * Se ordenan por unidades de mayor a menor.
+     * Si dos productos tienen las mismas unidades,
+     * se ordenan alfabéticamente por nombre.
+     */
+    @Test
+    void topCincoProductosConDesempateAlfabetico() throws Exception {
+
+        // Arrange: cargar los datos de CP2 desde su CSV.
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_cp2.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+        ReporteVentas reporte = new ReporteVentas(ventas);
+
+        // Act: consultar el top 5 del 1 al 10 de diciembre.
+        List<ProductoMasVendido> top = reporte.top5ProductosEntre(
+                LocalDate.of(2026, 12, 1),
+                LocalDate.of(2026, 12, 10)
+        );
+
+        // Assert 1: mostrar exactamente cinco productos.
+        assertEquals(5, top.size());
+
+        // Assert 2: comprobar el orden de los nombres.
+        assertEquals(
+                List.of("Café", "Chocolate", "Té",
+                        "Capuchino", "Croissant"),
+                top.stream()
+                        .map(ProductoMasVendido::nombre)
+                        .toList()
+        );
+
+        // Assert 3: comprobar las unidades vendidas.
+        assertEquals(
+                List.of(12, 10, 10, 8, 5),
+                top.stream()
+                        .map(ProductoMasVendido::unidades)
+                        .toList()
+        );
     }
 }
