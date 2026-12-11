@@ -17,11 +17,19 @@ public class ReporteVentas {
         this.ventas = ventas;
     }
 
+    private boolean estaDentroDelRango(LocalDate fechaVenta,
+                                  LocalDate fechaInicial,
+                                  LocalDate fechaFinal) {
+
+        return !fechaVenta.isBefore(fechaInicial)
+                && !fechaVenta.isAfter(fechaFinal);
+    }
+    
     public BigDecimal totalEntre(LocalDate fechaInicial, LocalDate fechaFinal) {
         BigDecimal total = new BigDecimal("0.00");
         for (Venta venta : ventas) {
             LocalDate fechaVenta = venta.getFecha();
-            if (!fechaVenta.isBefore(fechaInicial) && !fechaVenta.isAfter(fechaFinal)) {
+            if (estaDentroDelRango(fechaVenta, fechaInicial, fechaFinal)) {
                 total = total.add(venta.getTotal());
             }
         }
@@ -33,7 +41,7 @@ public class ReporteVentas {
         Map<String, Integer> unidadesPorProducto = new HashMap<>();
         for (Venta venta : ventas) {
             LocalDate fechaVenta = venta.getFecha();
-            if (!fechaVenta.isBefore(fechaInicial) && !fechaVenta.isAfter(fechaFinal)) {
+            if (estaDentroDelRango(fechaVenta, fechaInicial, fechaFinal)) {
                 unidadesPorProducto.merge(
                         venta.getProducto().getNombre(),
                         venta.getCantidad(),
