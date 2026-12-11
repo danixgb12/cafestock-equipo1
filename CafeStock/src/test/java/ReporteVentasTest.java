@@ -83,4 +83,42 @@ class ReporteVentasTest {
                         .toList()
         );
     }
+    
+    
+    @Test
+    void muestraMenosDeCincoProductos() throws Exception {
+
+        // Arrange: cargar las ventas del CSV de prueba.
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_cp3.csv")
+                .toURI());
+
+        List<Venta> ventas =
+                new VentaRepositorioCsv(csv).leerTodos();
+
+        ReporteVentas reporte = new ReporteVentas(ventas);
+
+        // Act: obtener los productos más vendidos.
+        List<ProductoMasVendido> resultado =
+                reporte.top5ProductosEntre(
+                        LocalDate.of(2026, 12, 1),
+                        LocalDate.of(2026, 12, 10));
+
+        // Assert: comprobar la cantidad de productos.
+        assertEquals(3, resultado.size());
+
+        // Comprobar el primer producto.
+        assertEquals("Café", resultado.get(0).nombre());
+        assertEquals(8, resultado.get(0).unidades());
+
+        // Comprobar el segundo producto.
+        assertEquals("Té", resultado.get(1).nombre());
+        assertEquals(5, resultado.get(1).unidades());
+
+        // Comprobar el tercer producto.
+        assertEquals("Chocolate", resultado.get(2).nombre());
+        assertEquals(3, resultado.get(2).unidades());
+    }
+
+    
 }

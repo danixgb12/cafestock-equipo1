@@ -1,0 +1,5 @@
+numero,fecha,codigoProducto,nombreProducto,precioUnitario,cantidad,total
+1,2026-12-05,P001,Café,2.00,8,16.00
+2,2026-12-05,P002,Té,1.50,5,7.50
+3,2026-12-05,P003,Chocolate,2.50,3,7.50
+
