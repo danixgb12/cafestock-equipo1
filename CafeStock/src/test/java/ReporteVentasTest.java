@@ -1,6 +1,6 @@
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import cafestock.modelo.Venta;
 import cafestock.modelo.ProductoMasVendido;
 import cafestock.persistencia.VentaRepositorioCsv;
@@ -175,5 +175,44 @@ class ReporteVentasTest {
         assertEquals(0, top.size());
     }
 
-    
+    /**
+     * HU-A4-CP5: rechazar un rango de fechas inválido.
+     * La fecha inicial no puede ser posterior a la final.
+     */
+    @Test
+    void rechazaRangoDeFechasInvalido() throws Exception {
+
+        // Arrange: cargar la venta desde el CSV de CP5.
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_cp5.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+        ReporteVentas reporte = new ReporteVentas(ventas);
+
+        // Fechas según la matriz de planificación.
+        LocalDate fechaInicial = LocalDate.of(2026, 12, 10);
+        LocalDate fechaFinal = LocalDate.of(2026, 12, 1);
+
+        // Act y Assert: rechazar el rango inválido.
+        IllegalArgumentException errorTotal = assertThrows(
+                IllegalArgumentException.class,
+                () -> reporte.totalEntre(fechaInicial, fechaFinal)
+        );
+
+        assertEquals(
+                "La fecha inicial no puede ser posterior a la fecha final",
+                errorTotal.getMessage()
+        );
+
+        // El ranking tampoco debe generarse con fechas inválidas.
+        IllegalArgumentException errorRanking = assertThrows(
+                IllegalArgumentException.class,
+                () -> reporte.top5ProductosEntre(fechaInicial, fechaFinal)
+        );
+
+        assertEquals(
+                "La fecha inicial no puede ser posterior a la fecha final",
+                errorRanking.getMessage()
+        );
+    }
 }
