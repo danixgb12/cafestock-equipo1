@@ -1,0 +1,4 @@
+numero,fecha,codigoProducto,nombreProducto,precioUnitario,cantidad,total
+1,2026-12-01,P001,Cafe Americano,3.00,1,3.00
+2,2026-12-03,P002,Empanada,5.00,1,5.00
+3,2026-12-10,P003,Croissant,2.00,1,2.00
