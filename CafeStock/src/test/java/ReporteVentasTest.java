@@ -147,6 +147,33 @@ class ReporteVentasTest {
                         .toList()
         );
     }
+        /**
+     * HU-A4-CP4: si no hay ventas en el período, el total es cero y el ranking está vacío.
+     */
+    @Test
+    void periodoSinVentasDevuelveCeroYRankingVacio() throws Exception {
+
+        // Arrange
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_cp4.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+        ReporteVentas reporte = new ReporteVentas(ventas);
+
+        // Act
+        BigDecimal total = reporte.totalEntre(
+                LocalDate.of(2026, 12, 1),
+                LocalDate.of(2026, 12, 5)
+        );
+        List<ProductoMasVendido> top = reporte.top5ProductosEntre(
+                LocalDate.of(2026, 12, 1),
+                LocalDate.of(2026, 12, 5)
+        );
+
+        // Assert
+        assertEquals(new BigDecimal("0.00"), total);
+        assertEquals(0, top.size());
+    }
 
     
 }
