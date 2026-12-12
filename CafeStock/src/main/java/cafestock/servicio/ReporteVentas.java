@@ -16,7 +16,12 @@ public class ReporteVentas {
     public ReporteVentas(List<Venta> ventas) {
         this.ventas = ventas;
     }
-
+    private void validarRango(LocalDate fechaInicial, LocalDate fechaFinal) {
+        if (fechaInicial.isAfter(fechaFinal)) {
+            throw new IllegalArgumentException(
+                    "La fecha inicial no puede ser posterior a la fecha final");
+        }
+    }
     private boolean estaDentroDelRango(LocalDate fechaVenta,
                                   LocalDate fechaInicial,
                                   LocalDate fechaFinal) {
@@ -26,6 +31,7 @@ public class ReporteVentas {
     }
     
     public BigDecimal totalEntre(LocalDate fechaInicial, LocalDate fechaFinal) {
+        validarRango(fechaInicial, fechaFinal);
         BigDecimal total = new BigDecimal("0.00");
         for (Venta venta : ventas) {
             LocalDate fechaVenta = venta.getFecha();
@@ -37,6 +43,7 @@ public class ReporteVentas {
     }
 
        public List<ProductoMasVendido> top5ProductosEntre(LocalDate fechaInicial, LocalDate fechaFinal) {
+        validarRango(fechaInicial, fechaFinal);
         Map<String, Integer> unidadesPorCodigo = new HashMap<>();
         Map<String, String> nombrePorCodigo = new HashMap<>();
 
