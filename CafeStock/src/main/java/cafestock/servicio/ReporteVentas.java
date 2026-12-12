@@ -36,22 +36,21 @@ public class ReporteVentas {
         return total;
     }
 
-    public List<ProductoMasVendido> top5ProductosEntre(LocalDate fechaInicial, LocalDate fechaFinal) {
-        // Suma las unidades de cada producto dentro del rango.
-        Map<String, Integer> unidadesPorProducto = new HashMap<>();
+       public List<ProductoMasVendido> top5ProductosEntre(LocalDate fechaInicial, LocalDate fechaFinal) {
+        Map<String, Integer> unidadesPorCodigo = new HashMap<>();
+        Map<String, String> nombrePorCodigo = new HashMap<>();
+
         for (Venta venta : ventas) {
-            LocalDate fechaVenta = venta.getFecha();
-            if (estaDentroDelRango(fechaVenta, fechaInicial, fechaFinal)) {
-                unidadesPorProducto.merge(
-                        venta.getProducto().getNombre(),
-                        venta.getCantidad(),
-                        Integer::sum);
+            if (!estaDentroDelRango(venta.getFecha(), fechaInicial, fechaFinal)) {
+                continue;
             }
+            String codigo = venta.getProducto().getCodigo();
+            nombrePorCodigo.putIfAbsent(codigo, venta.getProducto().getNombre());
+            unidadesPorCodigo.merge(codigo, venta.getCantidad(), Integer::sum);
         }
 
-        // Mayor a menor por unidades; en empate, por nombre. Máximo cinco.
-        return unidadesPorProducto.entrySet().stream()
-                .map(e -> new ProductoMasVendido(e.getKey(), e.getValue()))
+        return unidadesPorCodigo.entrySet().stream()
+                .map(e -> new ProductoMasVendido(nombrePorCodigo.get(e.getKey()), e.getValue()))
                 .sorted(Comparator.comparingInt(ProductoMasVendido::unidades).reversed()
                         .thenComparing(ProductoMasVendido::nombre))
                 .limit(5)
