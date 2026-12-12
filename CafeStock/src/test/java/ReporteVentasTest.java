@@ -119,6 +119,34 @@ class ReporteVentasTest {
         assertEquals("Chocolate", resultado.get(2).nombre());
         assertEquals(3, resultado.get(2).unidades());
     }
+    /**
+     * HU-A4-T2: productos distintos con el mismo nombre deben salir en filas separadas.
+     */
+    @Test
+    void mismoNombreEnProductosDistintosSeSeparan() throws Exception {
+
+        // Arrange
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a4_t2.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+        ReporteVentas reporte = new ReporteVentas(ventas);
+
+        // Act
+        List<ProductoMasVendido> top = reporte.top5ProductosEntre(
+                LocalDate.of(2026, 12, 1),
+                LocalDate.of(2026, 12, 10)
+        );
+
+        // Assert: dos filas, ambas "Café", con 5 y 3 unidades.
+        assertEquals(2, top.size());
+        assertEquals(
+                List.of(5, 3),
+                top.stream()
+                        .map(ProductoMasVendido::unidades)
+                        .toList()
+        );
+    }
 
     
 }
