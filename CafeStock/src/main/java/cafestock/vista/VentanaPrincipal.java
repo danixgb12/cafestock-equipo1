@@ -26,8 +26,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 try {
                     cafestock.servicio.VentaServicio ventas = new cafestock.servicio.VentaServicio(
                         new cafestock.persistencia.VentaRepositorioCsv(cafestock.persistencia.RutaDatos.ventas()));
+                    
                     tabPrincipal.addTab("Ventas", new PanelVentas(
                         new cafestock.controlador.VentaControlador(servicio, ventas)));
+                    
+                    tabPrincipal.addTab("Reportes", new PanelReportes(
+                        new cafestock.controlador.ReporteControlador(ventas)));
+                    
                 } catch (java.io.IOException ex) {
                     javax.swing.JOptionPane.showMessageDialog(this,
                         "No se pudo abrir ventas.csv: " + ex.getMessage());

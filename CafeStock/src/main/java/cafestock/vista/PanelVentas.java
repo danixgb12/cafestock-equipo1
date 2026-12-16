@@ -13,6 +13,7 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import javax.swing.Box;
 import javax.swing.BorderFactory;
@@ -38,13 +39,16 @@ public class PanelVentas extends JPanel {
     // Fuentes del formulario.
     private static final Font FUENTE = new Font("Segoe UI", Font.PLAIN, 15);
     private static final Font FUENTE_ETIQUETA = new Font("Segoe UI", Font.BOLD, 14);
+    // Formato de fecha que ve y escribe el usuario (igual que en Reportes).
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
     // El controlador hace los cálculos y guarda las ventas; la vista solo lo llama.
     private final VentaControlador controlador;
     private final JComboBox<Producto> cmbProducto = new JComboBox<>();
     private final JTextField txtCantidad = new JTextField();
     // La fecha arranca con la de hoy, pero el usuario puede cambiarla.
-    private final JTextField txtFecha = new JTextField(LocalDate.now().toString());
+    private final JTextField txtFecha = new JTextField(LocalDate.now().format(FORMATO_FECHA));
     // Muestra el total calculado antes de confirmar la venta.
     private final JLabel lblTotal = new JLabel("$0.00");
     // Muestra los mensajes de éxito o de error junto al botón.
@@ -93,7 +97,7 @@ public class PanelVentas extends JPanel {
 
         JLabel lblProducto = new JLabel("Producto:");
         JLabel lblCantidad = new JLabel("Cantidad:");
-        JLabel lblFecha = new JLabel("Fecha (aaaa-mm-dd):");
+        JLabel lblFecha = new JLabel("Fecha (dd/mm/aaaa):");
         JLabel lblTotalTexto = new JLabel("Total (USD):");
         for (JLabel etiqueta : new JLabel[]{lblProducto, lblCantidad, lblFecha, lblTotalTexto}) {
             etiqueta.setFont(FUENTE_ETIQUETA);
@@ -202,12 +206,12 @@ public class PanelVentas extends JPanel {
             return;
         }
 
-        // La fecha debe estar en formato aaaa-mm-dd (ISO).
+        // La fecha se lee en dd/MM/yyyy y se convierte a LocalDate antes de llegar al controlador.
         LocalDate fecha;
         try {
-            fecha = LocalDate.parse(txtFecha.getText().trim());
+            fecha = LocalDate.parse(txtFecha.getText().trim(), FORMATO_FECHA);
         } catch (DateTimeParseException ex) {
-            lblMensaje.setText("La fecha debe tener formato aaaa-mm-dd.");
+            lblMensaje.setText("La fecha debe tener formato dd/mm/aaaa.");
             return;
         }
 
