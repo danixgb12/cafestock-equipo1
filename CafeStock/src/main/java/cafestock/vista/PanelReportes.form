@@ -368,7 +368,8 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="60" green="6a" red="5d" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Formato de fecha: dd/MM/yyyy"/>
+                <Property name="text" type="java.lang.String" value="Formato de fecha: dd/mm/aaaa"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblConsultasRapidas">

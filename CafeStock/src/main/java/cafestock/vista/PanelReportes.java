@@ -180,7 +180,8 @@ public class PanelReportes extends javax.swing.JPanel {
 
         lblFormatoFecha.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblFormatoFecha.setForeground(new java.awt.Color(93, 106, 96));
-        lblFormatoFecha.setText("Formato de fecha: dd/MM/yyyy");
+        lblFormatoFecha.setText("Formato de fecha: dd/mm/aaaa");
+        lblFormatoFecha.setToolTipText("");
 
         lblConsultasRapidas.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblConsultasRapidas.setForeground(new java.awt.Color(93, 106, 96));
