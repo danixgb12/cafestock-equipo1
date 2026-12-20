@@ -11,6 +11,10 @@ package cafestock.servicio;
 public class ReposicionServicio {
     
     public void validarDias(int dias){
-        //Pendiente de implementacion
+        // Validar que los días estén dentro del rango permitido.
+        if (dias < 1 || dias > 30) {
+            throw new IllegalArgumentException(
+                    "Los días deben estar entre 1 y 30.");
+        }
     }
 }
