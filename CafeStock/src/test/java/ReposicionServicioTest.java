@@ -76,4 +76,27 @@ public class ReposicionServicioTest {
         // Assert: solo cuentan las ventas del 4 al 10.
         assertEquals(6, sugerencia);
     }
+    
+    @Test
+    void consideraDiasSinVentasYRedondeaHaciaArriba() throws Exception {
+
+        // Arrange
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a5_cp4.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+
+        Producto producto = new Producto("P001", "Café",
+                new BigDecimal("2.00"), 1, 0);
+
+        ReposicionServicio servicio = new ReposicionServicio();
+
+        // Act
+        int sugerencia = servicio.calcularSugerencia(
+                ventas, producto, LocalDate.of(2026, 12, 10), 3);
+
+        // Assert: (8 / 7) * 3 - 1 = 2.428571.
+        // La sugerencia debe redondearse hacia arriba.
+        assertEquals(3, sugerencia);
+    }
 }
