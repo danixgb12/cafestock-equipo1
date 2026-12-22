@@ -47,6 +47,7 @@ public class ReposicionServicio {
         // Calcular el promedio diario y la reposición sugerida.
         double promedioDiario = unidadesVendidas / 7.0;
 
-        return (int) (promedioDiario * dias - producto.getStock());
+        // Redondear la sugerencia de reposición hacia arriba.
+        return (int) Math.ceil(promedioDiario * dias - producto.getStock());
     }
 }
