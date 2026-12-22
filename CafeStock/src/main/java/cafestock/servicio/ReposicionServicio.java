@@ -46,6 +46,6 @@ public class ReposicionServicio {
         // Redondear la sugerencia de reposición hacia arriba.
                // Cálculo entero: ceil(necesario / 7) sin errores de decimales.
         int necesario = unidadesVendidas * dias - 7 * producto.getStock();
-        return Math.floorDiv(necesario + 6, 7);
+        return Math.max(0, Math.floorDiv(necesario + 6, 7));
     }
 }
