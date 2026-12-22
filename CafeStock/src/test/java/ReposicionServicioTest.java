@@ -51,4 +51,29 @@ public class ReposicionServicioTest {
         assertEquals(6, sugerencia);
     }
 
+    @Test
+    void consideraUltimosSieteDiasIncluyendoHoy() {
+
+        // Arrange: preparar el producto y las ventas.
+        Producto producto = new Producto("P001", "Café",
+                new BigDecimal("2.00"), 4, 0);
+
+        LocalDate hoy = LocalDate.of(2026, 12, 10);
+
+        List<Venta> ventas = List.of(
+            new Venta(1, hoy.minusDays(7), producto, 20),
+            new Venta(2, hoy.minusDays(6), producto, 7),
+            new Venta(3, hoy, producto, 7),
+            new Venta(4, hoy.plusDays(1), producto, 20)
+        );
+
+        ReposicionServicio servicio = new ReposicionServicio();
+
+        // Act: calcular la sugerencia de reposición.
+        int sugerencia = servicio.calcularSugerencia(
+                ventas, producto, hoy, 5);
+
+        // Assert: solo cuentan las ventas del 4 al 10.
+        assertEquals(6, sugerencia);
+    }
 }
