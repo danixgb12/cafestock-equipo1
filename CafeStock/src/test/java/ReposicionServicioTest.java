@@ -118,4 +118,26 @@ public class ReposicionServicioTest {
         // Assert
         assertEquals(27, sugerencia);
     }
+        /**
+      HU-A5-CP5: si el stock alcanza para el período, la sugerencia es 0 y nunca negativa.
+     */
+    @Test
+    void sugerenciaNuncaEsNegativaCuandoElStockAlcanza() throws Exception {
+
+        // Arrange: 14 unidades en 7 días (2 por día) y 20 en stock para 5 días.
+        Path csv = Path.of(getClass()
+                .getResource("/datos/ventas_hu_a5_cp2.csv").toURI());
+
+        List<Venta> ventas = new VentaRepositorioCsv(csv).leerTodos();
+        Producto producto = new Producto("P001", "Café",
+                new BigDecimal("2.00"), 20, 0);
+        ReposicionServicio servicio = new ReposicionServicio();
+
+        // Act
+        int sugerencia = servicio.calcularSugerencia(
+                ventas, producto, LocalDate.of(2026, 12, 10), 5);
+
+        // Assert: 2 × 5 − 20 = −10, pero la sugerencia no puede ser negativa.
+        assertEquals(0, sugerencia);
+    }
 }
