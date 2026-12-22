@@ -96,7 +96,26 @@ public class ReposicionServicioTest {
                 ventas, producto, LocalDate.of(2026, 12, 10), 3);
 
         // Assert: (8 / 7) * 3 - 1 = 2.428571.
-        // La sugerencia debe redondearse hacia arriba.
+       
         assertEquals(3, sugerencia);
+    }
+      /**
+     * Fix(HU-A5-CP4): el redondeo hacia arriba no debe sumar una unidad cuando el resultado exacto es entero.
+     */
+        @Test
+    void redondeoExactoNoSumaUnidadAdicional() {
+
+        // Arrange: 9 unidades en 7 días y 21 días de pedido: 9 / 7 × 21 = 27 exacto.
+        Producto producto = new Producto("P001", "Café",
+                new BigDecimal("2.00"), 0, 0);
+        LocalDate hoy = LocalDate.of(2026, 12, 10);
+        List<Venta> ventas = List.of(new Venta(1, hoy, producto, 9));
+        ReposicionServicio servicio = new ReposicionServicio();
+
+        // Act
+        int sugerencia = servicio.calcularSugerencia(ventas, producto, hoy, 21);
+
+        // Assert
+        assertEquals(27, sugerencia);
     }
 }
