@@ -57,25 +57,13 @@ public class PanelReposicion extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
 
         // Encabezado.
-        JLabel titulo = new JLabel("Sugerencia de reposición");
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        titulo.setForeground(VERDE);
-
-        JLabel descripcion = new JLabel(
-                "Calcula las unidades a comprar según las ventas "
-                + "de los últimos siete días.");
-
-        descripcion.setFont(FUENTE);
-
-        JPanel encabezado = new JPanel();
-        encabezado.setLayout(
-                new BoxLayout(encabezado, BoxLayout.Y_AXIS));
-        encabezado.setOpaque(false);
-
-        encabezado.add(titulo);
-        encabezado.add(Box.createVerticalStrut(8));
-        encabezado.add(descripcion);
-        encabezado.add(Box.createVerticalStrut(18));
+        JPanel encabezado = new EncabezadoModulo(
+        "REPOSICIÓN",
+        "Planificación de compras de la cafetería",
+        "Sugerencia de reposición",
+        "Calcula las unidades a comprar según las ventas "
+                + "de los últimos siete días."
+        );
 
         // Panel para ingresar los días.
         JPanel consulta = new JPanel(
