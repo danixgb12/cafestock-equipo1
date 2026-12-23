@@ -33,6 +33,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     tabPrincipal.addTab("Reportes", new PanelReportes(
                         new cafestock.controlador.ReporteControlador(ventas)));
                     
+                    tabPrincipal.addTab("Reposición", new PanelReposicion(
+                        new cafestock.controlador.ReposicionControlador(
+                            servicio, ventas)));
+                    
                 } catch (java.io.IOException ex) {
                     javax.swing.JOptionPane.showMessageDialog(this,
                         "No se pudo abrir ventas.csv: " + ex.getMessage());
