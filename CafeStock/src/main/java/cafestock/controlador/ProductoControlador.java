@@ -4,6 +4,7 @@ import cafestock.modelo.Producto;
 import cafestock.servicio.ProductoServicio;
 import java.io.IOException;
 import java.util.List;
+import java.math.BigDecimal;
 
 /** Puente entre los componentes Swing y el inventario persistente. */
 public class ProductoControlador {
@@ -29,6 +30,14 @@ public class ProductoControlador {
             producto.getPrecio(),
             producto.getStock(),
             producto.getStockMinimo()
+        );
+    }
+    
+    public Producto registrar(String nombre, BigDecimal precio,
+        int stock, int stockMinimo) throws IOException {
+
+        return servicio.registrar(
+            nombre, precio, stock, stockMinimo
         );
     }
 
