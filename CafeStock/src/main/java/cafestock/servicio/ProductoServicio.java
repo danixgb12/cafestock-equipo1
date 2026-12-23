@@ -5,6 +5,9 @@ import cafestock.persistencia.ProductoRepositorioCsv;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.Locale;
 
 /** Inventario en memoria sincronizado con productos.csv. */
 public class ProductoServicio {
@@ -77,6 +80,43 @@ public class ProductoServicio {
 
         // Actualizar la memoria solamente si se guardó correctamente.
         productos.set(indice, actualizado);
+    }
+    
+    private String generarCodigo() {
+    BigInteger mayor = BigInteger.ZERO;
+
+    // Buscar el mayor código numérico del inventario.
+    for (Producto p : productos) {
+        String codigo = p.getCodigo();
+
+        if (codigo.matches("(?i)P[0-9]+")) {
+            BigInteger numero =
+                    new BigInteger(codigo.substring(1));
+
+            mayor = mayor.max(numero);
+        }
+    }
+
+    // Generar el siguiente código disponible.
+    return String.format(
+            Locale.ROOT, "P%03d", mayor.add(BigInteger.ONE)
+        );
+    }
+    
+    public Producto registrar(String nombre, BigDecimal precio,
+        int stock, int stockMinimo) throws IOException {
+
+    Producto producto = new Producto(
+            generarCodigo(),
+            nombre,
+            precio,
+            stock,
+            stockMinimo
+        );
+
+    registrar(producto);
+
+    return producto;
     }
 
 }

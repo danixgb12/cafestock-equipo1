@@ -22,7 +22,7 @@ public class PanelProductos extends javax.swing.JPanel {
     
     /** Recupera los productos existentes al construir la pantalla. */
     /** Usa el servicio compartido con la pestaña Ventas, así ambas ven los mismos productos. */
-private void iniciarInventario(ProductoServicio servicio) {
+    private void iniciarInventario(ProductoServicio servicio) {
     controlador = new ProductoControlador(servicio);
     actualizarTabla();
 }
@@ -45,6 +45,8 @@ private void iniciarInventario(ProductoServicio servicio) {
     public PanelProductos(ProductoServicio servicio) {
         initComponents();
         iniciarInventario(servicio);
+        txtCodigo.setEditable(false);
+        txtCodigo.setText("Se genera al guardar");
         addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override
             public void componentShown(java.awt.event.ComponentEvent e) {
@@ -506,45 +508,17 @@ private void iniciarInventario(ProductoServicio servicio) {
         
         boolean editando = codigoEnEdicion != null;
 
-        String codigo = editando
-                ? codigoEnEdicion
-                : txtCodigo.getText().trim();
-
         String nombre = txtNombre.getText().trim();
         String textoPrecio = txtPrecio.getText().trim().replace(",", ".");
         String textoStock = txtStockActual.getText().trim();
         String textoMinimo = txtStockMinimo.getText().trim();
 
         // Campos obligatorios
-        if (codigo.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "Debe ingresar el código del producto.");
-            txtCodigo.requestFocus();
-            return;
-        }
-
         if (nombre.isEmpty()) {
             JOptionPane.showMessageDialog(this,
                 "Debe ingresar el nombre del producto.");
             txtNombre.requestFocus();
             return;
-        }
-
-        // Comprobar códigos repetidos solo al registrar
-        if (!editando) {
-            DefaultTableModel modelo =
-                (DefaultTableModel) tblProductos.getModel();
-
-            for (int i = 0; i < modelo.getRowCount(); i++) {
-                String existente =
-                    String.valueOf(modelo.getValueAt(i, 0));
-
-                if (existente.equalsIgnoreCase(codigo)) {
-                    JOptionPane.showMessageDialog(this,
-                        "Ya existe un producto con el código " + codigo);
-                    return;
-                }
-            }
         }
 
         // Validar los valores numéricos
@@ -587,14 +561,24 @@ private void iniciarInventario(ProductoServicio servicio) {
                 return;
             }
 
-            Producto producto = new Producto(
-                codigo, nombre, precio, stockActual, stockMinimo
-            );
-
             if (editando) {
+                Producto producto = new Producto(
+                    codigoEnEdicion,
+                    nombre,
+                    precio,
+                    stockActual,
+                    stockMinimo
+                );
+
                 controlador.actualizar(producto);
+
             } else {
-                controlador.registrar(producto);
+                controlador.registrar(
+                    nombre,
+                    precio,
+                    stockActual,
+                    stockMinimo
+                );
             }
 
             // Recuperar los datos actualizados
@@ -604,19 +588,19 @@ private void iniciarInventario(ProductoServicio servicio) {
             codigoEnEdicion = null;
             tblProductos.clearSelection();
 
-            txtCodigo.setText("");
+            txtCodigo.setText("Se genera al guardar");
             txtNombre.setText("");
             txtPrecio.setText("");
             txtStockActual.setText("");
             txtStockMinimo.setText("");
 
-            txtCodigo.setEditable(true);
+            txtCodigo.setEditable(false);
             lblNuevoProducto.setText("Nuevo producto");
             btnGuardar.setText("Guardar producto");
             btnGuardar.setEnabled(true);
 
             txtBuscar.setText("");
-            txtCodigo.requestFocusInWindow();
+            txtNombre.requestFocusInWindow();
 
             JOptionPane.showMessageDialog(this,
                 editando
@@ -646,7 +630,7 @@ private void iniciarInventario(ProductoServicio servicio) {
     }//GEN-LAST:event_txtBuscarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        txtCodigo.setText("");
+        txtCodigo.setText("Se genera al guardar");
         txtNombre.setText("");
         txtPrecio.setText("");
         txtStockActual.setText("");
@@ -656,10 +640,10 @@ private void iniciarInventario(ProductoServicio servicio) {
         codigoEnEdicion = null;
         lblNuevoProducto.setText("Nuevo producto");
         btnGuardar.setText("Guardar producto");
-        txtCodigo.setEditable(true);
+        txtCodigo.setEditable(false);
         btnGuardar.setEnabled(true);
 
-        txtCodigo.requestFocusInWindow();
+        txtNombre.requestFocusInWindow();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
 
