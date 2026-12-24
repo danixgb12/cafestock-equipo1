@@ -1,8 +1,17 @@
 codigo,nombre,precio,stock,stockMinimo
-P001,Cafe Americano,1.50,12,3
-P002,Empanada,1.25,8,5
-P100,Batido de Plátano,1.50,0,1
-P003,Sanduche de Pollo,1.50,15,5
-P004,Sanduche de Jamon y Queso,1.25,3,3
-TEST01,Café de Prueba,1.50,7,3
-P005,Jugo de Naranja,0.75,12,4
+P001,Café Americano,2.00,4,3
+P002,Capuchino,3.00,2,3
+P003,Croissant,1.50,30,5
+P004,Chocolate caliente,2.50,18,5
+P005,Té,1.00,25,3
+P006,Empanada,1.75,20,4
+P007,Café Latte,2.25,15,3
+P008,Mocaccino,3.25,12,3
+P009,Espresso,1.50,18,3
+P010,Café helado,2.75,14,3
+P011,Frappé de café,3.50,10,3
+P012,Sándwich de pollo,3.75,12,4
+P013,Brownie,2.00,16,4
+P014,Galleta de chocolate,1.25,30,5
+P015,Jugo de naranja,2.50,15,4
+P016,Sánduche de pernil,2.25,14,2
