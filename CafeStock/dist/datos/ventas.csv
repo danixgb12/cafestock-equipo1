@@ -1,5 +1,13 @@
 numero,fecha,codigoProducto,nombreProducto,precioUnitario,cantidad,total
-1,2026-11-24,P001,Cafe Americano,1.50,3,4.50
-2,2026-11-24,P004,Sanduche de Jamon y Queso,1.25,7,8.75
-3,2026-11-24,TEST01,Café de Prueba,1.50,3,4.50
-4,2026-11-25,P005,Jugo de Naranja,0.75,3,2.25
+1,2026-12-16,P001,Café Americano,2.00,9,18.00
+2,2026-12-17,P001,Café Americano,2.00,4,8.00
+3,2026-12-18,P002,Capuchino,3.00,6,18.00
+4,2026-12-19,P003,Croissant,1.50,8,12.00
+5,2026-12-20,P001,Café Americano,2.00,6,12.00
+6,2026-12-21,P004,Chocolate caliente,2.50,6,15.00
+7,2026-12-21,P005,Té,1.00,5,5.00
+8,2026-12-22,P002,Capuchino,3.00,4,12.00
+9,2026-12-22,P006,Empanada,1.75,3,5.25
+10,2026-12-23,P001,Café Americano,2.00,4,8.00
+11,2026-12-23,P007,Café Latte,2.25,2,4.50
+12,2026-12-03,P016,Sánduche de pernil,2.25,1,2.25
