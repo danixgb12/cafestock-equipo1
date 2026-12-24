@@ -35,12 +35,28 @@ public class ProductoServicio {
     }
 
     public void registrar(Producto producto) throws IOException {
-        if (productos.stream().anyMatch(p -> p.getCodigo().equalsIgnoreCase(producto.getCodigo()))) {
-            throw new IllegalArgumentException("Ya existe un producto con el código " + producto.getCodigo());
+
+        // Validar el stock inicial de productos nuevos.
+        if (producto.getStock() <= 1) {
+            throw new IllegalArgumentException(
+                "El stock inicial del producto debe ser mayor a 1."
+            );
         }
+
+        // Comprobar que el código sea único.
+        if (productos.stream().anyMatch(p ->
+                p.getCodigo().equalsIgnoreCase(producto.getCodigo()))) {
+
+            throw new IllegalArgumentException(
+                "Ya existe un producto con el código "
+                + producto.getCodigo()
+            );
+        }
+
         List<Producto> actualizados = new ArrayList<>(productos);
         actualizados.add(producto);
-        // Solo se actualiza la memoria después de guardar correctamente.
+
+        // Guardar en el CSV antes de actualizar la memoria.
         repositorio.escribirTodos(actualizados);
         productos.add(producto);
     }

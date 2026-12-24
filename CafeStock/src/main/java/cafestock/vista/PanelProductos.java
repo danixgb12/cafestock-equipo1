@@ -561,8 +561,11 @@ public class PanelProductos extends javax.swing.JPanel {
                 return;
             }
 
+            Producto productoGuardado;
+
             if (editando) {
-                Producto producto = new Producto(
+
+                productoGuardado = new Producto(
                     codigoEnEdicion,
                     nombre,
                     precio,
@@ -570,10 +573,11 @@ public class PanelProductos extends javax.swing.JPanel {
                     stockMinimo
                 );
 
-                controlador.actualizar(producto);
+                controlador.actualizar(productoGuardado);
 
             } else {
-                controlador.registrar(
+
+                productoGuardado = controlador.registrar(
                     nombre,
                     precio,
                     stockActual,
@@ -602,10 +606,18 @@ public class PanelProductos extends javax.swing.JPanel {
             txtBuscar.setText("");
             txtNombre.requestFocusInWindow();
 
-            JOptionPane.showMessageDialog(this,
-                editando
-                    ? "Cambios guardados correctamente."
-                    : "Producto registrado correctamente.");
+            String mensaje = editando
+                ? "Cambios del producto guardados correctamente."
+                : "Producto registrado correctamente.";
+
+            JOptionPane.showMessageDialog(
+                this,
+                mensaje
+                    + "\nProducto: " + productoGuardado.getNombre()
+                    + "\nCódigo: " + productoGuardado.getCodigo(),
+                "Confirmación",
+                JOptionPane.INFORMATION_MESSAGE
+            );
 
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this,
